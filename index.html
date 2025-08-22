@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PurePlay Tune Maker</title>
+    <!-- Lien vers le fichier CSS séparé -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" role="application" aria-label="Lecteur de musique PurePlay">
+        <!-- Header -->
+        <header role="banner">
+            <h1>PurePlay Tune Maker</h1>
+            <p class="subtitle">Votre lecteur de musique interactif</p>
+        </header>
+
+        <!-- Lecteur principal -->
+        <main class="player-container" role="main">
+            <div class="now-playing">
+                <!-- Pochette d'album -->
+                <figure class="album-cover" id="albumCover" aria-label="Pochette de l'album">
+                    <img id="coverImage" src="" alt="Pochette de l'album">
+                    <figcaption class="visually-hidden" id="coverCaption"></figcaption>
+                </figure>
+
+                <!-- Infos chanson -->
+                <div class="song-info">
+                    <h2 class="song-title" id="songTitle">Sélectionnez une chanson</h2>
+                    <p class="song-artist" id="songArtist">Artiste</p>
+                </div>
+
+                <!-- Barre de progression -->
+                <div class="progress-container" id="progressContainer" role="progressbar" aria-label="Progression de la lecture" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00 sur 0:00" tabindex="0">
+                    <div class="progress" id="progress"></div>
+                </div>
+
+                <!-- Affichage du temps -->
+                <div class="time-display">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+
+                <!-- Contrôles -->
+                <div class="controls">
+                    <button class="btn" id="prevBtn" aria-label="Piste précédente">⏮</button>
+                    <button class="btn play-pause" id="playPauseBtn" aria-label="Lire" aria-pressed="false">▶</button>
+                    <button class="btn" id="nextBtn" aria-label="Piste suivante">⏭</button>
+                </div>
+
+                <!-- Volume -->
+                <div class="volume-container">
+                    <span>🔈</span>
+                    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.01" value="0.7" aria-label="Volume" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.7">
+                    <span>🔊</span>
+                </div>
+            </div>
+
+            <!-- Playlist -->
+            <div class="playlist" id="playlist" role="list" aria-label="Liste de lecture"></div>
+        </main>
+
+        <!-- Footer -->
+        <footer role="contentinfo">
+            <p>PurePlay Tune Maker &copy; 2023 - Lecteur de musique interactif</p>
+        </footer>
+    </div>
+
+    <!-- Lien vers le fichier JS séparé -->
+    <script src="script.js"></script>
+</body>
+</html>
